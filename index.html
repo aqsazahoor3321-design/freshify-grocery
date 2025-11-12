@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Freshify Grocery</title>
+<style>
+:root{
+  --green:#27ae60;
+  --dark-green:#1b7a4b;
+  --bg:#f7faf7;
+  --muted:#64748b;
+  --card-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  --max-width:1100px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Poppins", Arial, sans-serif;
+  background:var(--bg);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:0 16px;}
+.top-header{
+  background:var(--green);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 16px;
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.brand .logo{
+  width:36px;height:36px;border-radius:6px;background:#fff3;display:inline-grid;place-items:center;font-weight:700;color:var(--green)
+}
+.cart{
+  position:fixed;
+  top:12px;
+  right:16px;
+  background:white;
+  color:var(--green);
+  padding:6px 12px;
+  border-radius:20px;
+  font-weight:600;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  z-index:50;
+}
+.search-wrap{background:linear-gradient(180deg,var(--green),var(--dark-green));padding:10px 0;}
+.search{
+  display:flex;gap:0;align-items:center;max-width:var(--max-width);margin:10px auto;padding:4px;background:#ffffff;border-radius:8px;overflow:hidden;
+}
+.search input{flex:1;padding:12px;border:0;outline:0;font-size:15px;}
+.search button{background:var(--green);color:white;border: 80px;padding:10px 16px;cursor:pointer;}
+nav{background:var(--green);padding:6px 0;box-shadow:0 1px 0 rgba(0,0,0,0.03);}
+nav .nav-inner{display:flex;justify-content:center;gap:18px;}
+nav a{color:white;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;transition:all .15s}
+nav a:hover{background:rgba(0,0,0,0.08)}
+nav a.active{background:white;color:var(--green);box-shadow:0 3px 10px rgba(15,23,42,0.06)}
+.slider.container{padding:22px 16px 4px}
+.slider-wrap{position:relative;max-width:1000px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow);background:#fff}
+.slides{display:flex;transition:transform .7s ease}
+.slide{flex:0 0 100%;min-width:100%}
+.slide img{display:block;width:100%;height:420px;object-fit:cover}
+.arrow{
+  position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(3,52,30,0.72);cursor:pointer;font-size:24px;border:0;z-index:3;
+}
+.arrow:hover{background:rgba(3,52,30,0.9)}
+.arrow.left{left:10px}
+.arrow.right{right:10px}
+.dots{display:flex;gap:8px;justify-content:center;padding:10px 0;background:#fff}
+.dot{width:10px;height:10px;border-radius:50%;background:#e2e8f0;cursor:pointer}
+.dot.active{background:var(--green)}
+.message{max-width:var(--max-width);margin:18px auto;padding:6px 16px;text-align:center;font-weight:700;color:#134c3f}
+.why-choose{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:12px 16px}
+.card{background:white;border-radius:10px;padding:18px;box-shadow:var(--card-shadow);max-width:260px;text-align:center}
+.card h3{color:var(--green);margin:6px 0}
+.featured-title{max-width:var(--max-width);margin:18px auto;padding:0 16px;text-align:center;font-size:18px;font-weight:700}
+.cat-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:var(--max-width);margin:12px auto;padding:0 16px}
+.cat-item{flex: 1 1 140px;max-width:200px;height:200px;background:white;border-radius:10px;overflow:hidden;box-shadow:var(--card-shadow);display:block}
+.cat-item img{width:100%;height:100%;object-fit:cover;display:block}
+.category-list{display:none;max-width:var(--max-width);margin:22px auto;padding:0 16px}
+.cat-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cat-buttons button{background:white;border:1px solid #e6eef0;padding:8px 12px;border-radius:8px;cursor:pointer}
+.cat-buttons button.active{background:var(--green);color:white;border-color:var(--green)}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.item{background:white;border-radius:10px;padding:12px;box-shadow:var(--card-shadow);text-align:left}
+.item h4{margin:0 0 6px;font-size:15px;color:#0b3b2d}
+.price{font-weight:700;color:var(--green)}
+section{max-width:var(--max-width);margin:22px auto;padding:0 16px}
+.deals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.deal{background:white;padding:14px;border-radius:10px;box-shadow:var(--card-shadow)}
+footer{background:var(--green);color:white;padding:20px;text-align:center;margin-top:30px}
+@media (max-width:560px){
+  .slide img{height:260px}
+  .search input{width:100%}
+  .top-header{padding:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="top-header">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;">
+    <div class="brand"><span class="logo">🌱</span> Freshify Grocery</div>
+  </div>
+</div>
+
+<div class="cart">🛒 Cart: <span id="cart-count">0</span></div>
+
+<div class="search-wrap">
+  <div class="search container" role="search">
+    <input id="search" type="text" placeholder="Search products" />
+    <button onclick="alert('Search placeholder')">Search</button>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner container">
+    <a href="#" data-section="home" class="active">Home</a>
+    <a href="#" data-section="categories">Categories</a>
+    <a href="#" data-section="deals">Deals</a>
+    <a href="#" data-section="about">About</a>
+    <a href="#" data-section="contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page">
+  <div class="slider container">
+    <div class="slider-wrap">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="hdfruit.jpeg" alt="Fruits slide"></div>
+        <div class="slide"><img src="veges.jpeg" alt="Vegetables slide"></div>
+        <div class="slide"><img src="Meatss.jpeg" alt="Meat slide"></div>
+        <div class="slide"><img src="dairyyy.jpeg" alt="Dairy slide"></div>
+      </div>
+      <button class="arrow left" id="prevBtn">&#10094;</button>
+      <button class="arrow right" id="nextBtn">&#10095;</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="message container">Get healthy food for your health — delivered fresh by Freshify Grocery!</div>
+
+  <div class="why-choose container">
+    <div class="card"><h3>Fresh Produce</h3><p>Daily-picked fruits & vegetables.</p></div>
+    <div class="card"><h3>Fast Delivery</h3><p>Quick delivery in your area.</p></div>
+    <div class="card"><h3>Quality</h3><p>Hygienic & trusted suppliers.</p></div>
+  </div>
+
+  <div class="cat-grid container" id="home-cats">
+    <a class="cat-item" href="#" onclick="showCategories();return false"><img src="Guava.jpeg" alt="Fruits"></a>
+    <a class="cat-item" href="#" onclick="showCategories();return false"><img src="tomato.avif" alt="Vegetables"></a>
+    <a class="cat-item" href="#" onclick="showCategories();return false"><img src="chicken.jpeg" alt="Meat"></a>
+    <a class="cat-item" href="#" onclick="showCategories();return false"><img src="masoor dal.webp" alt="Grains"></a>
+    <a class="cat-item" href="#" onclick="showCategories();return false"><img src="Whole-Wheat-Bread25-1.jpg" alt="Dairy"></a>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div id="categories" class="page" style="display:none;">
+  <div class="container">
+    <h2>Categories</h2>
+    <div class="cat-buttons" id="catButtons"></div>
+    <div class="items-grid" id="itemsGrid" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<section id="deals" class="page" style="display:none;">
+  <div class="container">
+    <h2>Deals & Offers</h2>
+    <div class="deals-grid">
+      <div class="deal"><h3>20% off — Fresh Fruits</h3><p>Use code FRUIT20</p></div>
+      <div class="deal"><h3>Buy 2 Get 1 — Bread</h3><p>Auto applied at checkout</p></div>
+      <div class="deal"><h3>Free delivery over Rs.1000</h3><p>Available today</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="page" style="display:none;">
+  <div class="container">
+    <h2>About Freshify Grocery</h2>
+    <p>Freshify Grocery is committed to delivering fresh, healthy groceries to your home. </p>
+    <p>We work with trusted local farmers and suppliers to provide the best quality at fair prices.</p>
+  </div>
+</section>
+
+<section id="contact" class="page" style="display:none;">
+  <div class="container">
+    <h2>Contact Us</h2>
+    <p>Email: support@freshify.example</p>
+    <p>Phone: +92 3XX XXXXXX</p>
+    <p>Address: 123 Market Street, Your City</p>
+    <h3>Send a message</h3>
+    <form id="contactForm" onsubmit="event.preventDefault(); alert('Message sent (demo)');">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input style="flex:1;padding:10px;border-radius:6px;border:1px solid #e6eef0" placeholder="Your name" required>
+        <input style="flex:1;padding:10px;border-radius:6px;border:1px solid #e6eef0" placeholder="Email" required>
+      </div>
+      <textarea style="width:100%;margin-top:8px;padding:10px;border-radius:6px;border:1px solid #e6eef0" rows="5" placeholder="Message" required></textarea>
+      <button style="margin-top:8px;padding:10px 14px;background:var(--green);color:#fff;border:0;border-radius:6px;cursor:pointer">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2025 Freshify Grocery — All rights reserved</footer>
+
+<script>
+const CATEGORIES = {
+  "Fruits":[
+    {name:"Apples", price:"Rs. 200 / kg", image:"download.jpeg"},
+    {name:"Oranges", price:"Rs. 150 / kg", image:"orange.jpeg"},
+    {name:"Pineapple", price:"Rs. 450 / kg", image:"Pineapple.jpeg"},
+    {name:"Watermelon", price:"Rs. 300 / kg", image:"watermelon.jpg"},
+    {name:"Strawberry", price:"Rs. 400 / kg", image:"Strawberry.jpeg"},
+    {name:"Guava", price:"Rs. 120 / kg", image:"Guava.jpeg"},
+    {name:"Grapes", price:"Rs. 150 / kg", image:"grapes.jpeg"},
+    {name:"Dates", price:"Rs. 160 / kg", image:"Dates.jpg"},
+    {name:"Cherry", price:"Rs. 500 / kg", image:"Cherry.jpeg"},
+    {name:"Coconut", price:"Rs. 250 / kg", image:"Coconut.jpeg"},
+    {name:"Bananas", price:"Rs. 120 / dozen", image:"images.jpeg"},
+    {name:"Mangoes", price:"Rs. 180 / kg", image:"mango1.jpg"}
+   
+  ],
+  "Vegetables":[
+    {name:"Potatoes", price:"Rs. 100 / kg", image:"9-Unusual-Uses-For-Potatoes.jpg"},
+    {name:"Tomatoes", price:"Rs. 180 / kg", image:"tomato.avif"},
+    {name:"Onions", price:"Rs. 150 / kg", image:"onion.webp"}
+   
+  ],
+  "Grains":[
+    {name:"Basmati Rice", price:"Rs. 350 / kg", image:"basmati rice.jpeg"},
+    {name:"Wheat Flour (Atta)", price:"Rs. 220 / kg", image:"wheat flour.jpeg"}
+  ],
+  "Pulses":[
+    {name:"Masoor Dal", price:"Rs. 260 / kg", image:"masoor dal.webp"},
+    {name:"Chana Dal", price:"Rs. 240 / kg", image:"chana dal.jpeg"}
+  ],
+  "Spices & Oil":[
+    {name:"Cooking Oil", price:"Rs. 680 / liter", image:"cooking oil.jpg"},
+    {name:"Salt", price:"Rs. 60 / pack", image:"salt.jpeg"},
+    {name:"Mixed Spices", price:"Rs. 400 / pack", image:"mix masaly.jpeg"}
+  ],
+  "Meat":[
+    {name:"Chicken", price:"Rs. 650 / kg", image:"chicken.jpeg"},
+    {name:"Mutton", price:"Rs. 1600 / kg", image:"mutton.jpg"}
+  ],
+  "Bakery":[
+    {name:"Whole Wheat Bread", price:"Rs. 200 / pack", image:"Whole-Wheat-Bread25-1.jpg"},
+    {name:"Chocolate Biscuits", price:"Rs. 150 / pack", image:"Chocolate Biscuits.jpeg"}
+  ],
+  "Dairy":[
+    {name:"Fresh Milk", price:"Rs. 220 / liter", image:"milk.jpeg"},
+    {name:"Cheddar Cheese", price:"Rs. 450 / pack", image:"Cheddar Cheese.jpeg"},
+    {name:"Plain Yogurt", price:"Rs. 180 / kg", image:"Plain Yogurt.jpeg"}
+  ]
+};
+
+/* Slider & navigation code same as before */
+const slidesEl = document.getElementById('slides');
+const slideEls = slidesEl.querySelectorAll('.slide');
+const total = slideEls.length;
+let slideIndex = 0;
+let autoPlayTimer = null;
+
+function goToSlide(i){
+  slideIndex = (i + total) % total;
+  slidesEl.style.transform = `translateX(-${slideIndex * 100}%)`;
+  updateDots();
+}
+document.getElementById('prevBtn').addEventListener('click', ()=>{ pauseAuto(); goToSlide(slideIndex -1);});
+document.getElementById('nextBtn').addEventListener('click', ()=>{ pauseAuto(); goToSlide(slideIndex +1);});
+const dotsWrap = document.getElementById('dots');
+for(let i=0;i<total;i++){
+  const d = document.createElement('div'); d.className='dot'; d.addEventListener('click', ()=>{ pauseAuto(); goToSlide(i);});
+  dotsWrap.appendChild(d);
+}
+function updateDots(){ dotsWrap.querySelectorAll('.dot').forEach((el, idx)=> el.classList.toggle('active', idx===slideIndex));}
+function autoPlayStart(){ autoPlayTimer = setInterval(()=> goToSlide(slideIndex+1), 4000); }
+function pauseAuto(){ clearInterval(autoPlayTimer); autoPlayTimer = null; }
+slidesEl.addEventListener('mouseenter', pauseAuto);
+slidesEl.addEventListener('mouseleave', ()=>{ if(!autoPlayTimer) autoPlayStart(); });
+goToSlide(0);
+autoPlayStart();
+
+/* Navigation */
+const navLinks = document.querySelectorAll('nav a');
+navLinks.forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const section = a.dataset.section || 'home';
+    navLinks.forEach(x=> x.classList.remove('active'));
+    a.classList.add('active');
+    document.querySelectorAll('.page, section').forEach(el => el.style.display = 'none');
+    if(section==='home'){ document.getElementById('home').style.display='block'; }
+    else if(section==='categories'){ showCategories(); }
+    else if(section==='deals'){ document.getElementById('deals').style.display='block'; }
+    else if(section==='about'){ document.getElementById('about').style.display='block'; }
+    else if(section==='contact'){ document.getElementById('contact').style.display='block'; }
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* Categories with Add/Remove */
+const catButtonsWrap = document.getElementById('catButtons');
+const itemsGrid = document.getElementById('itemsGrid');
+const cart = {};
+
+function showCategories(){
+  document.getElementById('home').style.display='none';
+  document.getElementById('deals').style.display='none';
+  document.getElementById('about').style.display='none';
+  document.getElementById('contact').style.display='none';
+  navLinks.forEach(x=> x.classList.remove('active'));
+  document.querySelector('nav a[data-section="categories"]').classList.add('active');
+
+  catButtonsWrap.innerHTML = '';
+  const keys = Object.keys(CATEGORIES);
+  keys.forEach(cat=>{
+    const btn = document.createElement('button');
+    btn.textContent = cat;
+    btn.addEventListener('click', ()=> showCategoryItems(cat, btn));
+    catButtonsWrap.appendChild(btn);
+  });
+  showCategoryItems(keys[0], catButtonsWrap.querySelector('button'));
+  document.getElementById('categories').style.display='block';
+}
+
+function showCategoryItems(categoryName, btnElement){
+  catButtonsWrap.querySelectorAll('button').forEach(b=> b.classList.remove('active'));
+  if(btnElement) btnElement.classList.add('active');
+
+  itemsGrid.innerHTML='';
+  const items = CATEGORIES[categoryName] || [];
+  if(items.length===0){ itemsGrid.innerHTML='<p>No items found</p>'; return; }
+
+  items.forEach(it=>{
+    const div = document.createElement('div'); div.className='item';
+    const qty = cart[it.name] || 0;
+    div.innerHTML=`
+      <img src="${it.image}" alt="${it.name}" style="width:100%;height:140px;object-fit:cover;border-radius:6px;margin-bottom:6px;">
+      <h4>${it.name}</h4>
+      <div class="price">${it.price}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+        <button onclick="updateCart('${it.name}', -1)" style="padding:4px 8px;background:#eee;border:0;border-radius:4px;cursor:pointer">−</button>
+        <span id="qty-${it.name}">${qty}</span>
+        <button onclick="updateCart('${it.name}', 1)" style="padding:4px 8px;background:var(--green);color:#fff;border:0;border-radius:4px;cursor:pointer">+</button>
+      </div>
+    `;
+    itemsGrid.appendChild(div);
+  });
+
+  updateCartCount();
+}
+
+function updateCart(itemName, delta){
+  if(!cart[itemName]) cart[itemName] = 0;
+  cart[itemName] += delta;
+  if(cart[itemName] < 0) cart[itemName] = 0;
+  document.getElementById(`qty-${itemName}`).textContent = cart[itemName];
+  updateCartCount();
+}
+
+function updateCartCount(){
+  const total = Object.values(cart).reduce((sum,q)=>sum+q,0);
+  document.getElementById('cart-count').textContent = total;
+}
+</script>
+
+</body>
+</html>
